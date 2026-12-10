@@ -7,10 +7,12 @@
 
 namespace OCA\IntegrationDeepl\Controller;
 
+use OCA\IntegrationDeepl\AuditLog\Operation;
 use OCP\AppFramework\Controller;
 use OCP\AppFramework\Http\Attribute\PasswordConfirmationRequired;
 use OCP\AppFramework\Http\DataResponse;
 use OCP\AppFramework\Services\IAppConfig;
+use OCP\EventDispatcher\IEventDispatcher;
 use OCP\IRequest;
 
 class ConfigController extends Controller {
@@ -19,6 +21,7 @@ class ConfigController extends Controller {
 		string $appName,
 		IRequest $request,
 		private IAppConfig $appConfig,
+		private IEventDispatcher $eventDispatcher,
 	) {
 		parent::__construct($appName, $request);
 	}
@@ -37,6 +40,11 @@ class ConfigController extends Controller {
 			} else {
 				$this->appConfig->setAppValueString($key, $value, lazy: true);
 			}
+		}
+		if ($values !== []) {
+			$this->eventDispatcher->dispatchTyped(Operation::AdminConfigUpdated->event('DeepL admin settings were changed: %s', [
+				'changedKeys' => implode(', ', array_keys($values)),
+			]));
 		}
 		return new DataResponse(1);
 	}

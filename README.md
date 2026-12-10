@@ -43,6 +43,14 @@ Additionally, the admin can do the same for translations in Talk and Text in the
 
 ![Set Deepl as translate provider](img/Screenshot_Settings_2.png)
 
+## Audit log
+
+When the **admin_audit** app is enabled, the app writes these actions to the audit log. On Nextcloud 36 and later, the operation is in the `data.operation` field of the entry.
+
+| Operation | Logged when |
+|---|---|
+| `integration_deepl.admin_config.updated` | An admin changed the DeepL admin settings. Only the names of the changed settings are logged, never the API key. |
+
 ## 🖼️ Screenshots
 ![DeepL translation in Assistant app](img/screenshot_assistant.png)
 

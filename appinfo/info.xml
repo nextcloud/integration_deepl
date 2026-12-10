@@ -42,6 +42,7 @@ Learn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud
 	<screenshot>https://raw.githubusercontent.com/nextcloud/integration_deepl/main/img/screenshot1.png</screenshot>
 	<screenshot>https://raw.githubusercontent.com/nextcloud/integration_deepl/main/img/screenshot2.png</screenshot>
 	<dependencies>
+		<php min-version="8.1"/>
 		<nextcloud min-version="30" max-version="35"/>
 	</dependencies>
 	<settings>
